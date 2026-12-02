@@ -1,0 +1,22 @@
+{% extends "portal/base.html" %}
+{% load static %}
+{% block title %}Departments | Student & Department Management{% endblock %}
+{% block page_title %}Departments{% endblock %}
+{% block topbar_actions %}<a class="btn btn-primary" href="{% url 'portal:department_add' %}">+ Add Department</a>{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="toolbar">
+    <input type="search" id="dept-search" class="search-input" placeholder="Search by name or code...">
+  </div>
+  <div id="department-state" class="state-message"></div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Code</th><th>Name</th><th>HOD</th><th>Email</th><th>Contact</th><th>Students</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="department-table-body"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/departments.js' %}"></script>{% endblock %}

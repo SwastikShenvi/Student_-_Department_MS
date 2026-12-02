@@ -1,0 +1,28 @@
+{% extends "portal/base.html" %}
+{% load static %}
+{% block title %}Dashboard | Student & Department Management{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<section class="kpi-grid">
+  <div class="kpi-card"><span class="kpi-label">Total Departments</span><span class="kpi-value" id="kpi-departments">--</span></div>
+  <div class="kpi-card"><span class="kpi-label">Total Students</span><span class="kpi-value" id="kpi-students">--</span></div>
+  <div class="kpi-card kpi-active"><span class="kpi-label">Active Students</span><span class="kpi-value" id="kpi-active">--</span></div>
+  <div class="kpi-card kpi-inactive"><span class="kpi-label">Inactive Students</span><span class="kpi-value" id="kpi-inactive">--</span></div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2>Department-wise Student Counts</h2>
+    <div class="panel-actions">
+      <a class="btn btn-secondary" href="{% url 'portal:department_list' %}">Manage Departments</a>
+      <a class="btn btn-primary" href="{% url 'portal:student_list' %}">Manage Students</a>
+    </div>
+  </div>
+  <div id="dashboard-state" class="state-message"></div>
+  <table class="data-table">
+    <thead><tr><th>Department</th><th>Code</th><th>Status</th><th>Students</th></tr></thead>
+    <tbody id="dept-breakdown-body"></tbody>
+  </table>
+</section>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/dashboard.js' %}"></script>{% endblock %}
