@@ -1,0 +1,15 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Env files — never commit real secrets
+.env
+
+# SQLite placeholder (client project)
+unused_placeholder.sqlite3
+db.sqlite3
+
+# OS/editor junk
+.vscode/
+*.DS_Store
