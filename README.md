@@ -1,6 +1,6 @@
 # Student & Department Management System
 
-A two-project Django system: a **backend** that owns all data (MySQL + Django REST Framework) and a completely separate **client** that only renders screens and talks to the backend over HTTP. Neither project imports the other's code - they only know about each other through the REST API contract described below.
+A two-project Django system: a **backend** that owns all data (MySQL + Django REST Framework) and a completely separate **client** that only renders screens and talks to the backend over HTTP. 
 
 ```
 +-----------------------------+        REST API (JSON over HTTP)        +-------------------------------+
@@ -108,133 +108,11 @@ student-management-system/
 |   `-- StudentManagementSystem.postman_collection.json
 |
 |-- imgs/
-|   |-- dashboard.png
-|   |-- department-list.png
-|   |-- student-list.png
-|   |-- add-student.png
-|   `-- edit-department.png
+|
 |
 `-- README.md
 ```
 
----
-
-## Prerequisites
-
-- Ubuntu (or any Linux/WSL shell)
-- Python 3.12+
-- MySQL Server, running (`systemctl status mysql` should show active (running))
-- Postman (desktop or web) for running the test collection
-
----
-
-## Setup - Ubuntu, from zero
-
-### 1. System packages
-
-```bash
-sudo apt update
-sudo apt install -y python3 python3-venv python3-pip mysql-server libmysqlclient-dev pkg-config
-```
-
-### 2. MySQL: create the database and a dedicated user
-
-```bash
-sudo mysql -u root
-```
-
-```sql
-CREATE DATABASE student_management_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'sms_user'@'localhost' IDENTIFIED BY 'change_this_password';
-GRANT ALL PRIVILEGES ON student_management_db.* TO 'sms_user'@'localhost';
-FLUSH PRIVILEGES;
-EXIT;
-```
-
-### 3. Backend project - scaffolding
-
-```bash
-mkdir -p student-management-system && cd student-management-system
-mkdir StudentManagementBackend && cd StudentManagementBackend
-
-python3 -m venv venv
-source venv/bin/activate
-
-pip install django djangorestframework mysqlclient python-dotenv django-filter
-
-django-admin startproject config .
-python manage.py startapp departments
-python manage.py startapp students
-python manage.py startapp dashboard
-```
-
-Add `rest_framework`, `django_filters`, `departments`, `students`, `dashboard` to `INSTALLED_APPS` in `config/settings.py`, and point `DATABASES` at MySQL using the credentials from step 2.
-
-### 4. Build the Department app first, then Student
-
-```bash
-python manage.py makemigrations departments
-python manage.py migrate departments
-
-python manage.py makemigrations students
-python manage.py migrate students
-```
-
-### 5. Create a superuser and run the backend
-
-```bash
-python manage.py createsuperuser
-python manage.py runserver 8000
-```
-
-Backend is now live at `http://127.0.0.1:8000/api/`.
-
-### 6. Client project - scaffolding
-
-```bash
-cd ../
-mkdir StudentManagementClient && cd StudentManagementClient
-
-python3 -m venv venv
-source venv/bin/activate
-
-pip install django requests python-dotenv
-
-django-admin startproject config .
-python manage.py startapp core
-```
-
-### 7. Run the client
-
-```bash
-python manage.py runserver 8001
-```
-
-Client is now live at `http://127.0.0.1:8001`.
-
----
-
-## Environment Variables
-
-**StudentManagementBackend/.env**
-```
-SECRET_KEY=replace-with-a-real-secret-key
-DEBUG=True
-DB_NAME=student_management_db
-DB_USER=sms_user
-DB_PASSWORD=change_this_password
-DB_HOST=127.0.0.1
-DB_PORT=3306
-```
-
-**StudentManagementClient/.env**
-```
-SECRET_KEY=replace-with-a-different-secret-key
-DEBUG=True
-BACKEND_API_BASE_URL=http://127.0.0.1:8000/api
-```
-
----
 
 ## Database Schema
 
@@ -346,13 +224,11 @@ The full collection lives at `postman/StudentManagementSystem.postman_collection
 3. 03 - Relationships & Cleanup - proves the PROTECT delete rule, tears down test data.
 4. 04 - Dashboard - KPI summary + the 405 check.
 
-To run it: import the collection, confirm `base_url` matches your backend, run folders in order 01 -> 02 -> 04 -> 03 with Collection Runner, export the results summary as a screenshot.
+
 
 ---
 
-## Screenshots
 
-Place exported screenshots in the imgs/ folder at the repo root using the relative paths below.
 
 | Screen | Preview |
 |---|---|
@@ -363,34 +239,5 @@ Place exported screenshots in the imgs/ folder at the repo root using the relati
 | Edit department | ![Edit department](imgs/edit-department.png) |
 
 ---
+![Login Screen](imgs/login.png)
 
-## Troubleshooting
-
-**MySQL root login fails with a blank password during mysql_secure_installation.**
-Ubuntu's fresh install auths root via the auth_socket plugin, not a password. Fix:
-
-```bash
-sudo mysql
-```
-```sql
-ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'your_new_password';
-FLUSH PRIVILEGES;
-```
-
-**django.db.utils.OperationalError on migrate.**
-Confirm MySQL is running and `.env` credentials match.
-
-**Migration order errors mentioning a missing departments table.**
-Always migrate departments before students.
-
-**Client pages show no data / connection errors.**
-Confirm the backend is running on port 8000 before starting the client on 8001.
-
----
-
-## Future Enhancements
-
-- Pagination controls surfaced in the client UI.
-- Token-based authentication between client and backend.
-- Bulk CSV import/export for students.
-- Automated CI run of the Postman collection on every push (e.g. via Newman).
