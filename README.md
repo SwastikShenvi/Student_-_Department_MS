@@ -27,24 +27,6 @@ A two-project Django system: a **backend** that owns all data (MySQL + Django RE
 
 ---
 
-## Table of Contents
-
-1. [Tech Stack](#tech-stack)
-2. [Features](#features)
-3. [Project Structure](#project-structure)
-4. [Prerequisites](#prerequisites)
-5. [Setup - Ubuntu, from zero](#setup---ubuntu-from-zero)
-6. [Environment Variables](#environment-variables)
-7. [Database Schema](#database-schema)
-8. [API Reference](#api-reference)
-9. [Validation Rules (Backend)](#validation-rules-backend)
-10. [Client Application](#client-application)
-11. [Testing with Postman](#testing-with-postman)
-12. [Screenshots](#screenshots)
-13. [Troubleshooting](#troubleshooting)
-14. [Future Enhancements](#future-enhancements)
-
----
 
 ## Tech Stack
 
