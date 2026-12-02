@@ -1,5 +1,18 @@
 # Student & Department Management System
+Dashboard InterFace:-
+![Dashboard](screenshots/Dashboard.png)
 
+Department Interface:-
+![Department](screenshots/Department.png)
+
+Student Interface:-
+![Student](screenshots/Student.png)
+
+Git Commit History :-
+![Git](screenshots/git.png)
+
+Postman :-
+![POSTMan](screenshots/POSTMan.png)
 A two-project Django system: a **backend** that owns all data (MySQL + Django REST Framework) and a completely separate **client** that only renders screens and talks to the backend over HTTP. 
 
 ```
@@ -224,20 +237,11 @@ The full collection lives at `postman/StudentManagementSystem.postman_collection
 3. 03 - Relationships & Cleanup - proves the PROTECT delete rule, tears down test data.
 4. 04 - Dashboard - KPI summary + the 405 check.
 
-
-
----
-
-
-
-| Screen | Preview |
-|---|---|
-| Dashboard | ![Dashboard](imgs/dashboard.png) |
-| Department list | ![Department list](imgs/department-list.png) |
-| Add/Edit student | ![Add student](imgs/add-student.png) |
-| Student list | ![Student list](imgs/student-list.png) |
-| Edit department | ![Edit department](imgs/edit-department.png) |
+![POSTMan](screenshots/POSTMan.png)
 
 ---
-![Login Screen](imgs/login.png)
+
+
+
+
 
